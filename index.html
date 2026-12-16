@@ -5,59 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VRIXO — Performance Ad Management for Business Owners</title>
 <meta name="description" content="VRIXO is a specialist paid ads agency running Meta and Google campaigns for business owners. Book a free 20-minute audit.">
-<link rel="canonical" href="https://VRIXOagency.com/">
+<link rel="canonical" href="https://vrixo.online/">
 <meta property="og:title" content="VRIXO — Performance Ad Management for Business Owners">
-<meta property="og:description" content="Most business ads leak money. Book a free 20-min audit and find out exactly why yours aren't converting — and how to fix it.">
-<meta property="og:image" content="og-image.jpg">
+<meta property="og:description" content="Get a practical review of your paid advertising, conversion path and lead tracking. Book a free 20-minute audit.">
+<meta property="og:image" content="https://vrixo.online/logo.png">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://vrix0.co">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://vrixo.online/">
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#E5251A">
 <link rel="icon" type="image/png" href="logo.png">
-
-
-<!-- ═══════════════════════════════════════════════════════════
-     META PIXEL — Add your Pixel ID here before going live
-     1. Go to Meta Events Manager → Data Sources → Add
-     2. Copy your Pixel ID and replace YOUR_PIXEL_ID_HERE
-     3. Uncomment the entire block below
-     https://business.facebook.com/events_manager
-═══════════════════════════════════════════════════════════ -->
-<!--
-<script>
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
-  (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', 'YOUR_PIXEL_ID_HERE');
-  fbq('track', 'PageView');
-</script>
-<noscript>
-  <img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID_HERE&ev=PageView&noscript=1"/>
-</noscript>
--->
-
-
-<!-- ═══════════════════════════════════════════════════════════
-     GOOGLE TAG (GA4 + Google Ads) — Add your IDs here
-     1. Create a Google Tag in Google Tag Manager or Ads
-     2. Replace G-XXXXXXXXXX with your GA4 Measurement ID
-     3. Replace AW-XXXXXXXXXX/XXXXX with your Google Ads conversion label
-     4. Uncomment the entire block below
-     https://tagmanager.google.com / https://ads.google.com
-═══════════════════════════════════════════════════════════ -->
-<!--
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-XXXXXXXXXX');
-  gtag('config', 'AW-XXXXXXXXXX');
-</script>
--->
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -685,21 +641,10 @@ html:not(.aos-initialized) [data-aos]{opacity:1!important;transform:none!importa
 </style>
 </head>
 <body>
-<!--
-OWNER LAUNCH CHECKLIST:
-1. Replace YOUR_
-
-_PLACEHOLDER in the owner chat form with your actual email address.
-2. Deploy the Cloudflare Worker and set your Groq API key.
-3. Update GROQ_WORKER_URL in the JavaScript.
-4. Optional: Add a real og-image.jpg and logo.png.
-5. Test on mobile and desktop.
--->
-
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">
+    <a href="/" class="nav-logo">
       <img src="logo.png" alt="VRIXO Studio logo" width="32" height="32" loading="eager" decoding="async"
            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
       <span class="nav-logo-text">VRIXO</span>
@@ -711,7 +656,7 @@ _PLACEHOLDER in the owner chat form with your actual email address.
       <li><a href="contact.html">Contact</a></li>
     </ul>
     <div class="nav-right">
-      <a href="contact.html" class="nav-cta" onclick="trackLead()">Free audit →</a>
+      <a href="contact.html" class="nav-cta" >Free audit →</a>
       <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -727,7 +672,7 @@ _PLACEHOLDER in the owner chat form with your actual email address.
     <li><a href="blog.html" onclick="closeMenu()">Blog</a></li>
     <li><a href="contact.html" onclick="closeMenu()">Contact</a></li>
   </ul>
-  <a href="contact.html" class="mobile-cta" onclick="closeMenu();trackLead()">Book a free 20-min audit →</a>
+  <a href="contact.html" class="mobile-cta" onclick="closeMenu()">Book a free 20-min audit →</a>
 </div>
 
 <main>
@@ -735,12 +680,12 @@ _PLACEHOLDER in the owner chat form with your actual email address.
 <!-- ═══ HERO ═══ -->
 <section class="hero" aria-label="Hero intro">
   <div>
-    <h1>We build the machine. You collect the results.</h1>
+    <h1>Performance marketing built around your business.</h1>
     <p class="hero-body">
-      Most ad campaigns waste money on the wrong audiences, weak creative, and systems that fall apart after the click. VRIXO fixes the whole system end to end — research, creative direction, campaign setup, lead tracking, follow-up, and daily optimisation — so your ad spend has a clear job and a clear path to growth.
+      VRIXO helps businesses connect paid advertising with the parts that make it work: audience research, creative strategy, landing pages, lead tracking and ongoing optimisation. We build a plan around your goals and budget, then measure what matters.
     </p>
     <div class="hero-actions">
-      <a href="contact.html" class="btn-red" onclick="trackLead()">Book a free 20-min audit</a>
+      <a href="contact.html" class="btn-red" >Book a free 20-min audit</a>
       <a href="#services" class="btn-ghost">See what's included</a>
     </div>
     <p class="hero-note"><strong>Free 20-minute audit.</strong> We review your setup and tell you exactly what's costing you leads — whether you work with us or not.</p>
@@ -759,14 +704,7 @@ _PLACEHOLDER in the owner chat form with your actual email address.
       </ul>
       <a href="#pain" class="hc-cta">Here's exactly how we fix this →</a>
     </div>
-    <h3>The most common reasons ads fail</h3>
-    <ul class="hc-list">
-      <li>Wrong audience — reaching people who will never buy</li>
-      <li>Weak creative — the scroll stops but the click never comes</li>
-      <li>No offer clarity — visitors don't know what you want them to do</li>
-      <li>Zero follow-up — leads drop off because there's no system after the click</li>
-      <li>Optimising for the wrong metric from the start</li>
-    </ul>
+    
   </div>
 </section>
 
@@ -778,24 +716,24 @@ _PLACEHOLDER in the owner chat form with your actual email address.
         <h2>Ads don't fail because<br>the platform is bad.</h2>
       </div>
       <div class="pain-body">
-        Meta and Google are the most powerful lead generation tools ever built. When businesses say "ads don't work," what they usually mean is the <em style="font-style:italic;color:rgba(255,255,255,.9)">strategy</em> didn't work. Bad targeting. Weak hooks. No conversion path. These are fixable — and every week you don't fix them, you're leaving leads on the table for someone else to pick up.
+        An effective campaign depends on more than the ad platform. Targeting, the offer, creative, conversion tracking and lead follow-up all influence performance. We look at these together to identify what can be improved.
       </div>
     </div>
     <div class="pain-reasons">
       <div class="pain-item" data-aos="fade-up" data-aos-delay="0">
-        <div class="num">76%</div>
-        <h3>of clicks never become leads</h3>
-        <p>Most campaigns drive traffic. Very few drive qualified leads. The gap is almost always targeting, creative, or a broken conversion path — all fixable.</p>
+        <div class="num">Audience</div>
+        <h3>Reach the right people</h3>
+        <p>Traffic alone does not tell you whether a campaign is reaching qualified prospects. We assess relevance and the conversion journey.</p>
       </div>
       <div class="pain-item" data-aos="fade-up" data-aos-delay="60">
-        <div class="num">8 sec</div>
-        <h3>To decide if your offer is worth their time</h3>
-        <p>The moment someone sees your ad, they're judging your product, your service, and your credibility all at once. If your hook doesn't speak directly to what they want — you've already lost them.</p>
+        <div class="num">Creative</div>
+        <h3>Make your offer clear</h3>
+        <p>People need to understand your offer and why it matters to them. Test messages and visuals against real campaign data.</p>
       </div>
       <div class="pain-item" data-aos="fade-up" data-aos-delay="120">
-        <div class="num">$0</div>
-        <h3>extra to fix it properly</h3>
-        <p>You don't need a bigger budget. You need a better system. The leads are there — your competitors are just capturing them instead of you.</p>
+        <div class="num">Tracking</div>
+        <h3>Measure what matters</h3>
+        <p>Identify where prospects drop off, measure qualified leads and use that evidence to decide what to change.</p>
       </div>
     </div>
   </div>
@@ -806,20 +744,20 @@ _PLACEHOLDER in the owner chat form with your actual email address.
   <div class="section-inner">
     <div data-aos="fade-up">
       <div class="section-label">What we do</div>
-      <h2 class="section-title">Our offer</h2>
-      <p class="section-sub">We build the full system. If you don't have a website, we build one. We research your niche, write and design your creatives, launch the ads, and optimise daily. Every client gets a structured pipeline — Lead tracking from click to conversion — with reporting sheets so you can see exactly what's working and what it's costing you.</p>
+      <h2 class="section-title">Services</h2>
+      <p class="section-sub">Choose the support your business needs. We recommend a scope after reviewing your goals, existing assets and budget, with a clear proposal before work begins.</p>
     </div>
     <div class="services-grid">
       <div class="svc svc-hero" data-aos="fade-up" data-aos-delay="40">
-        <div class="svc-tag tag-core">Our offer</div>
-        <h3>Done-For-You Ad System</h3>
-        <div class="svc-price">$400<span> / month</span></div>
+        <div class="svc-tag tag-core">Services</div>
+        <h3>Paid advertising & lead generation</h3>
+        <p style="margin:0 0 1.25rem;color:var(--ink-light)">Custom scope and quote based on your goals and budget. Advertising spend is separate.</p>
         <ul class="svc-features">
-          <li>Website build (if you don't have one)</li>
+          <li>Landing pages and website support, when needed</li>
           <li>Niche and audience research</li>
           <li>Creative direction — hooks, copy, and visual brief</li>
           <li>Full Meta and Google ad campaign setup and launch</li>
-          <li>Daily monitoring and optimisation</li>
+          <li>Ongoing monitoring and optimisation</li>
           <li>Lead tracking from click to conversion</li>
           <li>Monthly reporting sheet — spend, leads, cost per lead</li>
         </ul>
@@ -830,7 +768,7 @@ _PLACEHOLDER in the owner chat form with your actual email address.
           <h3>Not sure where your ads are failing?</h3>
           <p>Book a free 20-minute audit. We'll pull apart your current setup, show you exactly where the money is leaking, and tell you how to stop it — whether you work with us or not.</p>
         </div>
-        <a href="contact.html" class="btn-red" style="flex-shrink:0;white-space:nowrap" onclick="trackLead()">Book free audit →</a>
+        <a href="contact.html" class="btn-red" style="flex-shrink:0;white-space:nowrap" >Book free audit →</a>
       </div>
     </div>
   </div>
@@ -841,20 +779,20 @@ _PLACEHOLDER in the owner chat form with your actual email address.
   <div class="section-inner">
     <div data-aos="fade-up">
       <div class="section-label">How it works</div>
-      <h2 class="section-title">Live campaigns in days,<br>not weeks.</h2>
+      <h2 class="section-title">A clear process from audit to optimisation.</h2>
     </div>
     <div class="steps">
       <div class="step">
-        <div class="step-tag">Week 0</div>
+        <div class="step-tag">Discovery</div>
         <div class="step-num">01</div>
         <h3>Free audit call</h3>
         <p>We spend 20 minutes diagnosing your current situation — what's working, what's leaking, and what your competitors are doing that you're not. You leave with clarity, regardless of what happens next.</p>
       </div>
       <div class="step">
-        <div class="step-tag">Week 1</div>
+        <div class="step-tag">Launch planning</div>
         <div class="step-num">02</div>
         <h3>Build &amp; launch</h3>
-        <p>We research your audience, write the hooks, brief the creatives, and build the campaign. You approve everything. We launch. Not in a month — in the first week of your retainer.</p>
+        <p>We research your audience, write the hooks, brief the creatives, and build the campaign. You approve everything. We launch. We agree a launch timeline based on your assets, access and approvals.</p>
       </div>
       <div class="step">
         <div class="step-tag">Ongoing</div>
@@ -871,7 +809,7 @@ _PLACEHOLDER in the owner chat form with your actual email address.
   <div class="section-inner">
     <div data-aos="fade-up">
       <div class="section-label">Why VRIXO</div>
-      <h2 class="section-title">Senior attention on your account.<br>Every single month.</h2>
+      <h2 class="section-title">A focused approach to performance marketing.</h2>
     </div>
     <div class="why-grid">
       <div class="why-card why-big" data-aos="fade-up">
@@ -887,7 +825,7 @@ _PLACEHOLDER in the owner chat form with your actual email address.
       <div class="why-card" data-aos="fade-up" data-aos-delay="40">
         <div class="why-icon">🎯</div>
         <h3>Specialist focus. No distractions.</h3>
-        <p>We don't do SEO, content management, or brand strategy. Our entire focus is on one thing: building ad systems that turn ad spend into a structured, predictable lead pipeline for your business.</p>
+        <p>Our core focus is paid advertising, supported by creative direction, landing pages and lead tracking where relevant.</p>
       </div>
       <div class="why-card" data-aos="fade-up" data-aos-delay="80">
         <div class="why-icon">💳</div>
@@ -901,8 +839,8 @@ _PLACEHOLDER in the owner chat form with your actual email address.
       </div>
       <div class="why-card" data-aos="fade-up" data-aos-delay="160">
         <div class="why-icon">⚡</div>
-        <h3>Live campaigns in seven days</h3>
-        <p>From signed agreement to live campaign in one week. Audience research, creative direction, campaign build, and launch — all in the first week of your retainer. No lengthy onboarding. No "we'll go live next month."</p>
+        <h3>A clear launch plan</h3>
+        <p>We agree on milestones, responsibilities and the launch date before building campaigns.</p>
       </div>
     </div>
   </div>
@@ -919,27 +857,28 @@ _PLACEHOLDER in the owner chat form with your actual email address.
       <div class="obj-card" data-aos="fade-up" data-aos-delay="40">
         <div class="obj-q">How do I know VRIXO can actually deliver results?</div>
         <p class="obj-a">
-          Fair question. We are deliberate about the clients we take on — <strong>we only work with businesses where paid ads are genuinely the right channel</strong>, which we determine in the free audit. That selectivity is why we offer a reduced first-month rate: so you can see the work before committing long-term. We earn the relationship.
+          Fair question. We are deliberate about the clients we take on — <strong>we only work with businesses where paid ads are genuinely the right channel</strong>, which we determine in the free audit. We discuss your objectives and what can reasonably be measured before recommending a scope.
         </p>
       </div>
       <div class="obj-card" data-aos="fade-up" data-aos-delay="70">
-        <div class="obj-q">What is the return if ads do not convert straight away?</div>
+        <div class="obj-q">What happens if ads don't convert right away?</div>
         <p class="obj-a">
-          Paid ads rarely hit their ceiling in the first two weeks. The first month is calibration — testing audiences, refining creative, cutting what is draining budget. <strong>By month two, cost-per-lead typically drops 20–40% as the campaign learns.</strong> We walk you through realistic timelines in the audit so there are no surprises.
+          Paid ads rarely hit their ceiling in the first two weeks. The first month is calibration — testing audiences, refining creative, cutting what is draining budget. <strong>Cost per lead can improve as campaigns are refined, but results depend on your market, offer, budget and measurement.</strong> We walk you through realistic timelines in the audit so there are no surprises.
         </p>
       </div>
       <div class="obj-card" data-aos="fade-up" data-aos-delay="100">
         <div class="obj-q">I've tried ads before and got burned.</div>
         <p class="obj-a">
-          That experience is more common than it should be — and the cause is almost always the same. <strong>Bad results are a strategy problem, not a platform problem.</strong> Meta and Google work. Bring your previous campaign data to the audit and we will diagnose exactly what failed and how we would approach it differently.
+          <strong>Poor results can have multiple causes.</strong> Bring your previous campaign data to the audit so we can identify likely issues and discuss a different approach.
         </p>
       </div>
       <div class="obj-card" data-aos="fade-up" data-aos-delay="130">
         <div class="obj-q">How long before I see results?</div>
         <p class="obj-a">
-          Paid ads aren't a switch you flip — they compound. The first couple of weeks are about building audience data and letting the platform learn. By week three or four, the system starts finding the right people at the right cost. We tell you this upfront because we'd rather set honest expectations than overpromise a result we can't guarantee on day one.
+          Paid ads aren't a switch you flip — they compound. The first couple of weeks are about building audience data and letting the platform learn. Timelines vary by market, budget, creative and available data. We tell you this upfront because we'd rather set honest expectations than overpromise a result we can't guarantee on day one.
         </p>
       </div>
+      <div class="obj-card" data-aos="fade-up"><div class="obj-q">How much does it cost?</div><p class="obj-a">We provide a tailored quote after the audit. Management fees, deliverables and advertising budget are agreed separately before work starts.</p></div>
     </div>
   </div>
 </section>
@@ -948,13 +887,13 @@ _PLACEHOLDER in the owner chat form with your actual email address.
 <section class="cta-section">
   <div class="cta-inner" data-aos="fade-up">
     <div class="section-label">Let's talk</div>
-    <h2 class="cta-h">Your competitors are running<br>ads <em>right now.</em></h2>
-    <p class="cta-sub">Every week without a working lead gen system is a week of leads going to someone else. The audit is free. The clarity is immediate. There's no reason not to.</p>
+    <h2 class="cta-h">Ready to improve your<br><em>marketing performance?</em></h2>
+    <p class="cta-sub">Start with a free audit and get a practical next step for your business.</p>
     <div class="cta-actions">
-      <a href="contact.html" class="btn-white" onclick="trackLead()">Book your free audit →</a>
+      <a href="contact.html" class="btn-white" >Book your free audit →</a>
       <a href="blog.html" class="btn-ghost" style="color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.2)">Read the blog</a>
     </div>
-    <p class="cta-note">20 minutes · No obligation · No pitch · Free</p>
+    <p class="cta-note">20 minutes · No obligation · Free</p>
   </div>
 </section>
 
@@ -963,7 +902,7 @@ _PLACEHOLDER in the owner chat form with your actual email address.
 <!-- ═══ FOOTER ═══ -->
 <footer>
   <div class="footer-inner">
-    <a href="index.html" class="footer-brand">
+    <a href="/" class="footer-brand">
       <span class="footer-logo">
         <img src="logo.png" alt="VRIXO Studio logo" width="26" height="26" loading="lazy" decoding="async" onerror="this.style.display='none'">
       </span>
@@ -975,22 +914,13 @@ _PLACEHOLDER in the owner chat form with your actual email address.
       <li><a href="blog.html">Blog</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
-    <div class="footer-social" aria-label="Social links">
-      <a href="#" class="footer-social-link">Facebook</a>
-      <a href="#" class="footer-social-link">Instagram</a>
-    </div>
+    <div class="footer-social"><a class="footer-social-link" href="mailto:vrixo.co@gmail.com">Email us</a></div>
     <p class="footer-copy">© 2026 VRIXO. All rights reserved.</p>
   </div>
 </footer>
 
 <!-- Floating chat widgets -->
 <div class="floating-chat-actions" aria-label="Contact options">
-  <button class="chat-fab ai-chat-button" id="aiChatButton" type="button" aria-label="Open VRIXO AI assistant" aria-controls="aiChatPanel" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none">
-      <path d="M4.5 6.5A4.5 4.5 0 0 1 9 2h6a4.5 4.5 0 0 1 4.5 4.5v4.25A4.5 4.5 0 0 1 15 15.25h-2.7L7 20v-4.75A4.5 4.5 0 0 1 4.5 10.75V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M8.5 8.5h7M8.5 11.5H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-    </svg>
-  </button>
   <button class="chat-fab owner-chat-button" id="ownerChatButton" type="button" aria-label="Message the VRIXO Studio owner" aria-controls="ownerChatOverlay" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none">
       <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.9-.9L3 21l1.45-5.35A8.5 8.5 0 1 1 21 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
@@ -1005,8 +935,8 @@ _PLACEHOLDER in the owner chat form with your actual email address.
       <h2 class="chat-modal-title" id="ownerChatTitle">Message the owner</h2>
       <button class="chat-close" id="ownerChatClose" type="button" aria-label="Close owner message form">&times;</button>
     </div>
-    <!-- Replace YOUR_EMAIL_PLACEHOLDER with your real email address before publishing. -->
-    <form class="owner-chat-form" id="ownerChatForm" action="https://formsubmit.co/ajax/vrixo.co@gmail.com" method="POST">
+    
+    <form class="owner-chat-form" id="ownerChatForm" action="https://formsubmit.co/ajax/vrixo.co@gmail.com" method="POST"><p style="font-size:.8rem;line-height:1.5">Your details are sent to VRIXO via FormSubmit so we can reply. Please do not send passwords or sensitive information.</p>
       <input type="hidden" name="_subject" value="New VRIXO Studio website message">
       <label>
         Name
@@ -1024,21 +954,6 @@ _PLACEHOLDER in the owner chat form with your actual email address.
       <button class="btn-red owner-chat-submit" id="ownerChatSubmit" type="submit">Send message</button>
     </form>
   </div>
-</div>
-
-<div class="ai-chat-panel" id="aiChatPanel" aria-labelledby="aiChatTitle" aria-hidden="true">
-  <div class="ai-chat-head">
-    <h2 class="ai-chat-title" id="aiChatTitle">VRIXO AI Assistant</h2>
-    <button class="chat-close" id="aiChatClose" type="button" aria-label="Close VRIXO AI assistant">&times;</button>
-  </div>
-  <div class="ai-chat-messages" id="aiChatMessages" aria-live="polite">
-    <div class="ai-message bot">Ask me about VRIXO Studio services, pricing, process, or how to get started.</div>
-  </div>
-  <form class="ai-chat-form" id="aiChatForm">
-    <input class="ai-chat-input" id="aiChatInput" type="text" autocomplete="off" placeholder="Type your question..." aria-label="Ask VRIXO AI a question" required>
-    <button class="btn-red ai-chat-send" id="aiChatSend" type="submit">Send</button>
-    <p class="ai-chat-status" id="aiChatStatus" aria-live="polite"></p>
-  </form>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.min.js?v=1" defer></script>
@@ -1077,9 +992,7 @@ hamburger.addEventListener('click',function(){
   this.classList.contains('active') ? closeMenu() : openMenu();
 });
 /* Close menu on resize if desktop */
-window.addEventListener('resize',function(){
-  if(window.innerWidth > 859) closeMenu();
-});
+window.addEventListener('resize',function(){if(window.innerWidth>859 && mobileMenu.classList.contains('active'))closeMenu();});
 
 
 /* ════════════════════════════════════════════════════════════
@@ -1165,129 +1078,21 @@ ownerChatForm.addEventListener('submit',async function(event){
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify(payload)
     });
-    if(!response.ok) throw new Error('FormSubmit request failed');
+    const result = await response.json();
+    if(!response.ok || ![true,'true'].includes(result.success)) throw new Error('Form submission not confirmed');
     ownerChatStatus.classList.add('is-success');
-    ownerChatStatus.textContent = "Message sent! I’ll reply within 24h.";
+    ownerChatStatus.textContent = "Thanks — your request was submitted.";
     ownerChatForm.reset();
     setTimeout(closeOwnerChat,2000);
   }catch(error){
     ownerChatStatus.classList.add('is-error');
-    ownerChatStatus.textContent = 'Something went wrong. Please try again in a moment.';
+    ownerChatStatus.textContent = 'Message could not be confirmed. You can email vrixo.co@gmail.com directly.';
   }finally{
     ownerChatSubmit.disabled = false;
   }
 });
 
-/* --- VRIXO AI assistant --- */
-const GROQ_WORKER_URL = 'https://adora-groq-worker.adorastd.workers.dev'; // ← your real worker URL
-const MAX_QUESTIONS = 5;
-const storageKey = 'vrixo_ai_q_count';
 
-const aiChatButton   = document.getElementById('aiChatButton');
-const aiChatPanel    = document.getElementById('aiChatPanel');
-const aiChatClose    = document.getElementById('aiChatClose');
-const aiChatForm     = document.getElementById('aiChatForm');
-const aiChatInput    = document.getElementById('aiChatInput');
-const aiChatMessages = document.getElementById('aiChatMessages');
-const aiChatStatus   = document.getElementById('aiChatStatus');
-const aiChatSend     = document.getElementById('aiChatSend');
-
-function getCount(){ return parseInt(sessionStorage.getItem(storageKey)) || 0; }
-function addCount(){ const c = getCount()+1; sessionStorage.setItem(storageKey,c); return c; }
-
-function openAIChat(){
-  aiChatPanel.classList.add('is-open');
-  aiChatPanel.setAttribute('aria-hidden','false');
-  aiChatButton.setAttribute('aria-expanded','true');
-  const atLimit = getCount() >= MAX_QUESTIONS;
-  aiChatInput.disabled = atLimit;
-  aiChatSend.disabled  = atLimit;
-  setTimeout(()=>{ if(!atLimit) aiChatInput.focus(); }, 80);
-}
-function closeAIChat(){
-  aiChatPanel.classList.remove('is-open');
-  aiChatPanel.setAttribute('aria-hidden','true');
-  aiChatButton.setAttribute('aria-expanded','false');
-  aiChatButton.focus();
-}
-function addAIMessage(text, type){
-  const msg = document.createElement('div');
-  msg.className = 'ai-message ' + type;
-  msg.textContent = text;
-  aiChatMessages.appendChild(msg);
-  aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
-  return msg;
-}
-function addTypingIndicator(){
-  const t = document.createElement('div');
-  t.className = 'ai-message bot typing';
-  t.setAttribute('aria-label','VRIXO AI is typing');
-  t.innerHTML = '<span></span><span></span><span></span>';
-  aiChatMessages.appendChild(t);
-  aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
-  return t;
-}
-
-aiChatButton.addEventListener('click', openAIChat);
-aiChatClose.addEventListener('click', closeAIChat);
-aiChatPanel.addEventListener('keydown', function(event){
-  trapFocus(event, aiChatPanel);
-  if(event.key === 'Escape') closeAIChat();
-});
-
-aiChatForm.addEventListener('submit', async function(event){
-  event.preventDefault();
-  const question = aiChatInput.value.trim();
-  if(!question) return;
-
-  const currentCount = getCount();
-  if(currentCount >= MAX_QUESTIONS){
-    addAIMessage("You've used all 5 free questions. Book a free audit or message the owner to continue.", 'bot');
-    return;
-  }
-
-  addAIMessage(question, 'user');
-  aiChatInput.value = '';
-  aiChatStatus.textContent = '';
-  aiChatStatus.className = 'ai-chat-status';
-  aiChatSend.disabled = true;
-  const typing = addTypingIndicator();
-
-  try{
-    const response = await fetch(GROQ_WORKER_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: question, questionCount: currentCount })
-    });
-    const data = await response.json();
-    typing.remove();
-    if(!response.ok || data.error) throw new Error(data.error || 'AI request failed');
-    addAIMessage(data.reply || "I'm not sure – please use the message bubble next to me.", 'bot');
-    const newCount = addCount();
-    if(newCount >= MAX_QUESTIONS){
-      aiChatInput.disabled = true;
-      aiChatSend.disabled  = true;
-      addAIMessage("You've reached the 5-question limit. Book a free audit or message the owner to continue.", 'bot');
-    }
-  }catch(error){
-    typing.remove();
-    aiChatStatus.classList.add('is-error');
-    aiChatStatus.textContent = 'AI chat is unavailable. Please use the owner message bubble.';
-    addAIMessage("I'm not sure – please contact the owner directly using the message bubble next to me.", 'bot');
-  }finally{
-    if(getCount() < MAX_QUESTIONS){
-      aiChatSend.disabled = false;
-      aiChatInput.focus();
-    }
-  }
-});
-
-function trackLead(){
-  if(typeof fbq !== 'undefined'){ fbq('track','Lead'); }
-  if(typeof gtag !== 'undefined'){
-    gtag('event','conversion',{ 'send_to':'AW-XXXXXXXXXX/XXXXX' });
-  }
-}
 </script>
 </body>
 </html>

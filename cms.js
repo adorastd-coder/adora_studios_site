@@ -16,7 +16,7 @@
     },
     {
       slug:'five-hooks-that-triple-ctr',
-      title:'5 hooks that triple CTR',
+      title:'5 ad hooks worth testing',
       date:'2026-05-08',
       excerpt:'Actionable insights on paid ads, AI automation, and digital growth.',
       body:'Specificity, urgency, local relevance, proof, and pain-point clarity are the first hooks worth testing before making ads more complicated.'
@@ -35,12 +35,7 @@
     });
   }
 
-  function stripUnsafeHTML(html){
-    return String(html || '')
-      .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi,'')
-      .replace(/\son\w+="[^"]*"/gi,'')
-      .replace(/\son\w+='[^']*'/gi,'');
-  }
+  
 
   function slugFromName(name){
     return String(name || '').replace(/^\d{4}-\d{2}-\d{2}-/,'').replace(/\.md$/,'').toLowerCase();
@@ -77,9 +72,7 @@
   }
 
   function markdownToHTML(markdown){
-    if(window.marked && typeof window.marked.parse === 'function'){
-      return stripUnsafeHTML(window.marked.parse(markdown || ''));
-    }
+
     return '<p>'+escapeHTML(markdown || '').replace(/\n{2,}/g,'</p><p>').replace(/\n/g,'<br>')+'</p>';
   }
 
@@ -129,7 +122,7 @@
       status.hidden = false;
       return;
     }
-    const slug = decodeURIComponent(match[1]);
+    let slug; try { slug = decodeURIComponent(match[1]); } catch { return; }
     const post = state.posts.find(function(item){return item.slug === slug;});
     if(!post)return;
     document.title = `${post.title} | Vrixo Studio`;

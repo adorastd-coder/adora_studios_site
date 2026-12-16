@@ -1,5 +1,5 @@
 ---
-title: "5 hooks that triple CTR"
+title: "5 ad hooks worth testing"
 date: "2026-05-08"
 excerpt: "Actionable insights on paid ads, AI automation, and digital growth."
 ---
