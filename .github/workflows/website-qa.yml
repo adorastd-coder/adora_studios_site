@@ -1,0 +1,105 @@
+name: Website QA
+on:
+  push:
+    branches: [vrixo/website-reliability-review]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Test mobile and desktop
+        shell: bash
+        run: |
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const {createServer}=require('node:http');
+          const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
+          const root=process.cwd();
+          const server=createServer((req,res)=>{
+            const u=new URL(req.url,'http://localhost');
+            let p=path.join(root,u.pathname);
+            if(fs.existsSync(p)&&fs.statSync(p).isDirectory())p=path.join(p,'index.html');
+            if(!fs.existsSync(p)){res.writeHead(404);return res.end();}
+            const ext=path.extname(p);
+            res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'application/javascript','.png':'image/png','.css':'text/css'})[ext]||'text/plain');
+            res.end(fs.readFileSync(p));
+          });
+          (async()=>{
+            await new Promise(r=>server.listen(0,'127.0.0.1',r));
+            let browser=await chromium.launch();
+            const base='http://127.0.0.1:'+server.address().port;
+            fs.mkdirSync('qa-screenshots',{recursive:true});
+            try {
+              for(const width of [390,1440]){
+                const page=await browser.newPage({viewport:{width,height:900}});
+                let errors=[],submissions=0;
+                page.on('pageerror',e=>errors.push(e.message));
+                await page.route('**/*',route=>{
+                  const url=route.request().url();
+                  if(url.startsWith('https://formsubmit.co/ajax/')){
+                    assert.equal(url,'https://formsubmit.co/ajax/vrixo.co@gmail.com');
+                    assert.equal(route.request().method(),'POST');
+                    const data=route.request().postDataJSON();
+                    assert.equal(data.name,'Internal QA');
+                    submissions++;
+                    return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"success":"true"}'});
+                  }
+                  if(url.startsWith(base))return route.continue();
+                  return route.abort();
+                });
+                for(const [label,url] of [['home','/'],['pk','/pk/'],['blog','/blog.html'],['contact','/contact.html']]){
+                  await page.goto(base+url);
+                  await page.waitForLoadState('domcontentloaded');
+                  assert.equal(await page.locator('#aiChatButton').count(),0);
+                  assert.ok(await page.locator('h1').first().isVisible());
+                  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2), 'Horizontal overflow '+width+' '+label);
+                  if(width===390){
+                    await page.locator('#hamburger').click();
+                    assert.equal(await page.locator('#hamburger').getAttribute('aria-expanded'),'true');
+                    await page.keyboard.press('Escape');
+                    assert.equal(await page.locator('#hamburger').getAttribute('aria-expanded'),'false');
+                  }
+                  await page.screenshot({path:'qa-screenshots/'+label+'-'+width+'.png',fullPage:true});
+                  await page.locator('#ownerChatButton').click();
+                  await page.locator('#ownerChatForm input[name=name]').fill('Internal QA');
+                  await page.locator('#ownerChatForm input[name=email]').fill('qa@example.invalid');
+                  await page.locator('#ownerChatForm textarea').fill('Mock QA - no email sent');
+                  await page.locator('#ownerChatSubmit').click();
+                  await page.locator('#ownerChatStatus.is-success').waitFor();
+                  if(await page.locator('#ownerChatClose').isVisible())await page.locator('#ownerChatClose').click();
+                  if(label==='contact'){
+                    await page.locator('#auditForm input[name=name]').fill('Internal QA');
+                    await page.locator('#auditForm input[name=email]').fill('qa@example.invalid');
+                    await page.locator('#auditForm textarea').fill('Mock QA - no email sent');
+                    await page.locator('#auditSubmit').click();
+                    await page.locator('#auditStatus.is-success').waitFor();
+                  }
+                  if(label==='blog'){
+                    await page.locator('.blog-card').first().click();
+                    await page.locator('#postView h1').waitFor();
+                  }
+                  console.log('PASS',width,label);
+                }
+                assert.equal(submissions,5);
+                assert.deepEqual(errors,[]);
+                await page.close();
+              }
+            }finally{await browser.close();server.close();}
+          })().catch(e=>{console.error(e);server.close();process.exitCode=1});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-screenshots
+          path: qa-screenshots
+          retention-days: 3
