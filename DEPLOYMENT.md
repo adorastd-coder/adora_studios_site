@@ -4,7 +4,7 @@ The site is static HTML, CSS and JavaScript. Keep the existing custom domain, CN
 
 ## Before production deployment
 - Review changes on a separate branch; verify mobile and desktop layouts, navigation, blog and contact forms.
-- Confirm FormSubmit activation and receipt using the configured agency inbox. Avoid submitting sensitive information during testing.
+- Confirm the Tally enquiry form accepts submissions and stores the record in Tally; confirm the default email notification is received by the agency inbox. Public form: https://tally.so/r/Vpl5lg. Direct email remains a fallback. Avoid sensitive data during testing.
 - Check Google Search Console security and indexing reports.
 - Confirm the domain renewal and hosting configuration.
 

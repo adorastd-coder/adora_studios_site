@@ -1,7 +1,7 @@
 name: Website QA
 on:
   push:
-    branches: [vrixo/website-reliability-review]
+    branches: [vrixo/website-reliability-review, vrixo/tally-enquiries]
   pull_request:
     branches: [main]
 permissions:
@@ -42,17 +42,13 @@ jobs:
             try {
               for(const width of [390,1440]){
                 const page=await browser.newPage({viewport:{width,height:900}});
-                let errors=[],submissions=0;
+                let errors=[],enquiryVisits=0;
                 page.on('pageerror',e=>errors.push(e.message));
                 await page.route('**/*',route=>{
                   const url=route.request().url();
-                  if(url.startsWith('https://formsubmit.co/ajax/')){
-                    assert.equal(url,'https://formsubmit.co/ajax/vrixo.co@gmail.com');
-                    assert.equal(route.request().method(),'POST');
-                    const data=route.request().postDataJSON();
-                    assert.equal(data.name,'Internal QA');
-                    submissions++;
-                    return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"success":"true"}'});
+                  if(url==='https://tally.so/r/Vpl5lg'){
+                    enquiryVisits++;
+                    return route.fulfill({status:200,contentType:'text/html',body:'<h1>Mock Tally enquiry form</h1>'});
                   }
                   if(url.startsWith(base))return route.continue();
                   return route.abort();
@@ -70,27 +66,24 @@ jobs:
                     assert.equal(await page.locator('#hamburger').getAttribute('aria-expanded'),'false');
                   }
                   await page.screenshot({path:'qa-screenshots/'+label+'-'+width+'.png',fullPage:true});
-                  await page.locator('#ownerChatButton').click();
-                  await page.locator('#ownerChatForm input[name=name]').fill('Internal QA');
-                  await page.locator('#ownerChatForm input[name=email]').fill('qa@example.invalid');
-                  await page.locator('#ownerChatForm textarea').fill('Mock QA - no email sent');
-                  await page.locator('#ownerChatSubmit').click();
-                  await page.locator('#ownerChatStatus.is-success').waitFor();
-                  if(await page.locator('#ownerChatClose').isVisible())await page.locator('#ownerChatClose').click();
-                  if(label==='contact'){
-                    await page.locator('#auditForm input[name=name]').fill('Internal QA');
-                    await page.locator('#auditForm input[name=email]').fill('qa@example.invalid');
-                    await page.locator('#auditForm textarea').fill('Mock QA - no email sent');
-                    await page.locator('#auditSubmit').click();
-                    await page.locator('#auditStatus.is-success').waitFor();
-                  }
+                  assert.equal(await page.locator('#ownerChatButton').getAttribute('href'),'https://tally.so/r/Vpl5lg');
+                  assert.equal(await page.locator('form[action*="formsubmit.co"]').count(),0);
                   if(label==='blog'){
                     await page.locator('.blog-card').first().click();
                     await page.locator('#postView h1').waitFor();
                   }
+                  if(label==='contact'){
+                    assert.equal(await page.locator('#auditEnquiryLink').getAttribute('href'),'https://tally.so/r/Vpl5lg');
+                    assert.ok(await page.locator('#auditEnquiry a[href="mailto:vrixo.co@gmail.com"]').isVisible());
+                    await page.locator('#auditEnquiryLink').click();
+                  }else{
+                    await page.locator('#ownerChatButton').click();
+                  }
+                  await page.waitForURL('https://tally.so/r/Vpl5lg');
+                  await page.getByRole('heading',{name:'Mock Tally enquiry form'}).waitFor();
                   console.log('PASS',width,label);
                 }
-                assert.equal(submissions,5);
+                assert.equal(enquiryVisits,4);
                 assert.deepEqual(errors,[]);
                 await page.close();
               }
