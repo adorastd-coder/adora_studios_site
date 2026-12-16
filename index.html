@@ -1081,7 +1081,7 @@ ownerChatForm.addEventListener('submit',async function(event){
   const formData = new FormData(ownerChatForm);
   const payload = Object.fromEntries(formData.entries());
   try{
-    const response = await fetch(ownerChatForm.action,{signal:AbortSignal.timeout(15000),method:'POST',
+    const response = await fetch(ownerChatForm.action,{signal:AbortSignal.timeout(60000),method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify(payload)
     });
@@ -1093,7 +1093,7 @@ ownerChatForm.addEventListener('submit',async function(event){
     setTimeout(closeOwnerChat,2000);
   }catch(error){
     ownerChatStatus.classList.add('is-error');
-    ownerChatStatus.textContent = 'Message could not be confirmed. You can email vrixo.co@gmail.com directly.';
+    ownerChatStatus.textContent = 'Delivery could not be confirmed. Please email vrixo.co@gmail.com if you do not hear back.';
   }finally{
     ownerChatSubmit.disabled = false;
   }
