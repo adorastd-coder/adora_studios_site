@@ -638,6 +638,14 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.08);padding:
 }
 /* AOS failsafe: if AOS CDN fails or is blocked, all data-aos sections stay visible */
 html:not(.aos-initialized) [data-aos]{opacity:1!important;transform:none!important}
+
+/* Final responsive visual QA refinements */
+.footer-logo img{filter:none!important;background:#fff;border-radius:4px;object-fit:contain}
+.footer-links a,.footer-social-link,.footer-copy{color:rgba(255,255,255,.78)}
+.footer-links a:hover,.footer-social-link:hover{color:#fff}
+.cta-actions .btn-ghost{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.55)!important}
+.svc.svc-hero{grid-column:1/-1}
+@media(min-width:860px){.svc.svc-hero .svc-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}}
 </style>
 </head>
 <body>
@@ -936,7 +944,7 @@ html:not(.aos-initialized) [data-aos]{opacity:1!important;transform:none!importa
       <button class="chat-close" id="ownerChatClose" type="button" aria-label="Close owner message form">&times;</button>
     </div>
     
-    <form class="owner-chat-form" id="ownerChatForm" action="https://formsubmit.co/ajax/vrixo.co@gmail.com" method="POST"><p style="font-size:.8rem;line-height:1.5">Your details are sent to VRIXO via FormSubmit so we can reply. Please do not send passwords or sensitive information.</p>
+    <form class="owner-chat-form" id="ownerChatForm" action="https://formsubmit.co/ajax/vrixo.co@gmail.com" method="POST"><p style="font-size:.8rem;line-height:1.5">Your details are sent to VRIXO via FormSubmit so we can reply. Please do not send passwords or sensitive information. You can also email <a href="mailto:vrixo.co@gmail.com">vrixo.co@gmail.com</a> directly.</p>
       <input type="hidden" name="_subject" value="New VRIXO Studio website message">
       <label>
         Name
@@ -1073,8 +1081,7 @@ ownerChatForm.addEventListener('submit',async function(event){
   const formData = new FormData(ownerChatForm);
   const payload = Object.fromEntries(formData.entries());
   try{
-    const response = await fetch(ownerChatForm.action,{
-      method:'POST',
+    const response = await fetch(ownerChatForm.action,{signal:AbortSignal.timeout(15000),method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify(payload)
     });
